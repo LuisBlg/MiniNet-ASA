@@ -16,7 +16,7 @@ class PostManager:
 
     def publish_image(self, uid, filename):
         try:
-	    path = Path(filename).expanduser()
+            path = Path(filename).expanduser()
             if not path.is_file():
                 raise DomainError('Fichier image introuvable.')
             with path.open('rb') as f:
