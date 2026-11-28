@@ -15,8 +15,8 @@ class PostManager:
         return self.store.create_post(uid,'link',link(value),None)
 
     def publish_image(self, uid, filename):
-        path = Path(filename).expanduser()
         try:
+	    path = Path(filename).expanduser()
             if not path.is_file():
                 raise DomainError('Fichier image introuvable.')
             with path.open('rb') as f:
